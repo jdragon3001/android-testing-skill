@@ -1,0 +1,31 @@
+# Example smoke flow. Replace the appId and steps for your app.
+# Selector priority: id  >  text  >  index   (ids survive copy + layout changes)
+#
+# Find appId:   grep applicationId app/build.gradle*       (e.g. com.yourcompany.app)
+# Find ids:     use mobile_list_elements_on_screen via mobile-mcp, or `maestro studio`
+appId: com.yourcompany.app
+---
+- launchApp:
+    clearState: true          # deterministic: start from a clean install state
+
+# Dismiss a first-run dialog if present (optional steps don't fail the flow)
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+
+# --- Example: verify the home screen renders ---
+- assertVisible:
+    id: "home_title"          # prefer a resource-id
+
+# --- Example: a simple navigation + assertion ---
+- tapOn:
+    id: "search_button"
+- inputText: "hello"
+- pressKey: Enter
+- assertVisible:
+    text: "Results"           # text is fine when no stable id exists
+
+# Capture a screenshot into the run artifacts for the report
+- takeScreenshot: smoke_home
