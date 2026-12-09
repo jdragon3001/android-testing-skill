@@ -8,7 +8,7 @@ repeatable Maestro flows → diagnose failures from logcat → fix → rerun.
 
 1. Copy this whole folder into your repo:
    ```
-   cp -r android-testing /path/to/your-app/.claude/skills/android-testing
+   git clone https://github.com/jdragon3001/android-testing-skill /path/to/your-app/.claude/skills/android-testing
    chmod +x .claude/skills/android-testing/scripts/*.sh
    ```
 2. Register the control-layer MCP server (once per machine):
@@ -51,3 +51,7 @@ android-testing/
 - **mobile-mcp** — live device control (accessibility-tree-first, screenshot
   fallback): https://github.com/mobile-next/mobile-mcp
 - **Maestro** — repeatable YAML E2E flows, CI-friendly: https://maestro.dev
+
+## Licence
+
+[MIT](LICENSE). Uses [mobile-mcp](https://github.com/mobile-next/mobile-mcp) and [Maestro](https://maestro.mobile.dev), which keep their own licences. Not affiliated with Google or Anthropic.
